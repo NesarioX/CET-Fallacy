@@ -30,8 +30,18 @@
 
 感谢 o-Sakurajimamai-o 和 0609x 维护历史题资料。[CET-Practice v1.5.0](https://github.com/o-Sakurajimamai-o/cet-practice/releases/tag/v1.5.0) · [CET46-Resources](https://github.com/0609x/CET46-Resources) · [中国教育考试网考试大纲与样卷](https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf)
 
-## 仓库内容
+## 用 Python 复算
 
-[docs/](docs/) 存放 GitHub Pages 使用的静态网页、样式、交互脚本及公开汇总数据。下载仓库后可打开 `docs/index.html` 离线查看。研究原始资料和投稿核对稿保存在本地。
+公开计算使用 Python 标准库。在仓库目录运行以下命令，会从按考次汇总的题数、命中权重和随机期望重算 8 组结果，并逐字段核对网站 CSV。
+
+```sh
+python3 analysis/reproduce.py --check
+```
+
+- [计算脚本](analysis/reproduce.py)汇总各考次的计分权重，再除以总题数。并列候选均分作答概率。
+- [按考次统计表](analysis/session_totals.csv)包含题量、命中权重之和与随机期望命中题数。选词填空使用回测阶段已汇总的计分权重，保留原统计精度。公开脚本的复算范围从这些汇总量开始。
+- [静态网站](docs/)负责展示结果。GitHub 的语言统计排除了这个目录，以便显示分析代码使用的语言。下载后可打开 `docs/index.html` 离线查看。
+
+研究原始资料、完整题级处理流程和投稿核对稿保存在本地。
 
 发现数据或页面有问题，欢迎在 [Issues](https://github.com/NesarioX/CET-Fallacy/issues) 附上对应页面，便于核对。
