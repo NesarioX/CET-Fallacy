@@ -1,0 +1,28 @@
+.grid span{background:#374367;overflow:hidden}
+.grid span::before{content:"";display:block;width:100%;height:100%;background:var(--tone);transform:scaleX(var(--fraction));transform-origin:left}
+.track2 div{transform:scaleX(var(--ratio));transform-origin:left}
+.chart .row:first-child .track2::after{display:none}
+.plots strong,.row strong{font-variant-numeric:tabular-nums}
+.notes small{display:block;font-size:13px;line-height:1.6;font-family:inherit;font-weight:400;letter-spacing:0;margin-top:9px}
+.legend{font-size:13px}
+#evidence{background:linear-gradient(#c2e4ca,#c2e4ca) left center/0% 100% no-repeat}
+#evidence.shown{background-size:100% 100%}
+.demo [data-answer="0"][aria-pressed="true"]{background:#fce6d9;border-color:var(--warm);color:#782b17}
+@media(max-width:400px){.lead h1{font-size:11.4vw}.hero h1#title{font-size:36px}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .grid span::before{transition:transform .36s cubic-bezier(.21,.8,.28,1)}
+ .enter .grid span::before{animation:paint .34s calc(var(--step)*5ms) cubic-bezier(.2,.7,.35,1) backwards}
+ @keyframes paint{from{transform:scaleX(0)}}
+ .track2 div{transition:transform .44s cubic-bezier(.22,.72,.27,1)}
+ #evidence{transition:background-size .48s ease-out}
+ button,.go,.pdf,.action,.secondary{transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+ button:active,.go:active,.action:active{transform:scale(.97)}
+ .go,.action{transform-origin:left}
+ @media(hover:hover){.go:hover,.action:hover{transform:translateY(-2px)}}
+ details[open] p{animation:unfold .24s ease-out}
+ @keyframes unfold{from{opacity:0;transform:translateY(-4px)}}
+}
+.nav .wordmark,.top .logo{display:inline-flex;align-items:center;gap:8px;font:800 21px system-ui;letter-spacing:-.8px}
+.nav .wordmark span,.top .logo span{display:grid;place-items:center;background:#3648cf;color:white;transform:rotate(-9deg);font-size:21px;border-radius:9px;width:30px;height:30px;margin:0}
+@media(max-width:570px){.site-header .nav{flex-direction:column;padding:12px 0;gap:8px}}

@@ -1,9 +1,37 @@
-# CET-Fallacy
+# CET-Fallacy｜四六级答题技巧实测
 
-用四六级历史题检验常见答题技巧。网站可按四级、六级和题型切换，比较听力、段落匹配、仔细阅读与选词填空。
+**听力没听清时，选最短项能对几道？阅读里，原文和选项用词相似就能选吗？** CET-Fallacy 用四六级历史题检验这些常见做法，展示每种方法的命中率、随机参照和在考试中怎么判断。
 
-[打开网站](https://nesariox.github.io/CET-Fallacy/) · [下载汇总数据](overview.csv) · [阅读对照结果](contrast_results.json)
+[打开网站](https://nesariox.github.io/CET-Fallacy/) · [试做一道题](https://nesariox.github.io/CET-Fallacy/#try) · [查看阅读对照实验](https://nesariox.github.io/CET-Fallacy/#experiment) · [按考次筛选](https://nesariox.github.io/CET-Fallacy/length.html)
 
-历史题资料来自 [CET-Practice](https://github.com/o-Sakurajimamai-o/cet-practice/releases/tag/v1.5.0) 与 [CET46-Resources](https://github.com/0609x/CET46-Resources)。官网考卷结构和样卷链接见网站研究方法页。结果来自程序对历史资料的模拟作答。
+## 每 100 道题，程序平均答对几道？
 
-本仓库是 GitHub Pages 的静态网站目录。也可以下载后打开 index.html 离线查看。
+| 题型 | 做法 | 四级 | 六级 | 同题型随机参照 |
+|---|---|---:|---:|---:|
+| 听力 | 不听录音，选统一字体下最短的一项 | 34 | 36 | 25 |
+| 段落匹配 | 选与题目共有单词种类最多的一段 | 66 | 68 | 四级 8／六级 7 |
+| 仔细阅读 | 先按题干找原文，再选用词最像的一项 | 28 | 26 | 25 |
+| 选词填空 | 看空格旁的词推测词性，每词限用一次 | 11 | 13 | 约 7 |
+
+表中数字按每 100 题取整，分母和精确比例见[汇总数据](docs/overview.csv)。程序采用固定规则对历史材料作答，命中率无法换算成考生分数。
+
+## 考场上怎么用？
+
+- **听力**　听清了就按录音内容选。历史题中始终选最短项仍错六成以上。对两套官方样卷直接按卷面宽度做同样的尝试，50 题只命中 11 题。
+- **段落匹配**　用关键词找可能的段落，回读原句，核对是谁、何时、做了什么。
+- **仔细阅读**　两项都像原文时，重点比较否定、时间和范围。把“周末”换成“工作日”，大部分单词都没变，答案就可能错了。
+- **选词填空**　先用词性缩小候选范围，再看搭配和上下文。几个词都说得通时，可以先做有把握的空。
+
+## 数据从哪来？
+
+历史材料覆盖 **2016 年 6 月到 2026 年 6 月**的 24 个考次，共收录 **5,488 题**。各分析根据可用材料取不同子集。例如，仔细阅读用词重合实验使用能对上原文的 1,038 题，选词填空的预测结果使用最后五个考次的 300 空。110 道官方样题单列。
+
+四选一题中有 1,417 道能跨来源核对，仍有 4 道参考答案存在分歧。另有 90 道段落匹配和 140 道选词填空通过整组文本比对，答案一致。第三方整理资料可能共用同一上游来源。[研究方法与核对范围](https://nesariox.github.io/CET-Fallacy/method.html)
+
+感谢 o-Sakurajimamai-o 和 0609x 维护历史题资料。[CET-Practice v1.5.0](https://github.com/o-Sakurajimamai-o/cet-practice/releases/tag/v1.5.0) · [CET46-Resources](https://github.com/0609x/CET46-Resources) · [中国教育考试网考试大纲与样卷](https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf)
+
+## 仓库内容
+
+[docs/](docs/) 存放 GitHub Pages 使用的静态网页、样式、交互脚本及公开汇总数据。下载仓库后可打开 `docs/index.html` 离线查看。研究原始资料和投稿核对稿保存在本地。
+
+发现数据或页面有问题，欢迎在 [Issues](https://github.com/NesarioX/CET-Fallacy/issues) 附上对应页面，便于核对。
