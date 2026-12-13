@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究方法 · CET-Fallacy</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="cet-mark.png" width="36" height="36" alt="">CET-Fallacy</a><a class="outline" href="index.html">返回首页</a></div></header>
+<main class="wrap">
+<section>
+<h1>这些数字怎么算出来的？</h1>
+<p>历史资料覆盖 2016 年 6 月至 2026 年 6 月的 24 个考次，共 5,488 题。其中听力 2,150 题，仔细阅读 1,278 题，段落匹配和选词填空各 1,030 题。110 道官方样题另外计算。</p>
+<h2>每种题型的做法</h2>
+<ul>
+<li>听力用同一字体比较选项宽度，选最短的一项，并列时平分作答概率。</li>
+<li>段落匹配选出与陈述句共有单词种类最多的一段。</li>
+<li>仔细阅读使用能关联题干和原文的 1,038 题，先以题干定位原文，再比较候选项与相应段落的用词重合。</li>
+<li>选词填空根据空格附近的词推测词性，整篇分配时每词最多用一次。网站展示最后五个考次各级 150 空的回测。</li>
+</ul>
+<h2 id="reading">阅读对照实验</h2>
+<p>段落匹配保留正确段落和三个随机段落。仔细阅读的对照保留正确项和原文窗口，将三个干扰项替换为同一篇其他题的干扰项。程序遍历可能的组合。替换来的选项有时与题干关系较弱，所得差值描述程序在改造题目上的表现。</p>
+<h2 id="sources">数据来源和核对范围</h2>
+<p>历史资料来自 <a href="https://github.com/o-Sakurajimamai-o/cet-practice/releases/tag/v1.5.0">o-Sakurajimamai-o 的 CET-Practice v1.5.0</a> 与 <a href="https://github.com/0609x/CET46-Resources">0609x 的 CET46-Resources</a>。四选一题中有 1,417 题可跨来源核对，仍有 4 道参考答案存在分歧。另有 90 道段落匹配及 140 道选词填空通过整组文本核验，参考答案一致。第三方资料可能共享来源。试卷题型和样题另参见<a href="https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf">教育部教育考试院大纲</a>。</p>
+<p><a href="overview.csv" download>下载汇总表</a> · <a href="contrast_results.json" download>下载阅读对照结果</a></p>
+</section>
+</main>
+</body>
+</html>

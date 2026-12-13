@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四六级答题技巧，靠得住吗？ · CET-Fallacy</title>
+<meta name="description" content="把四六级历史题的实验结果换算成每 100 题答对多少。对照随机选择，了解听力、段落匹配、仔细阅读和选词填空的区别。">
+<link rel="stylesheet" href="guide.css">
+<script defer src="overview.js"></script><script defer src="results.js"></script><script defer src="tactics.js"></script><script defer src="guide.js"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+</head>
+<body>
+<header><div class="wrap nav"><a href="index.html" class="brand"><img src="cet-mark.png" width="36" height="36" alt="">CET-Fallacy</a>
+<nav><a href="#how">考场怎么选</a><a href="length.html">历年数据</a><a href="#try">试做一道题</a><a href="#about">数据来源</a></nav>
+<a class="outline" href="method.html">研究方法 ↗</a></div></header>
+<main>
+<section class="hero"><div class="wrap spread">
+<div class="intro">
+<div class="kicker"><span></span>四六级答题技巧实测　/　2016—2026</div>
+<h1 id="question"></h1>
+<p id="leadAnswer"></p>
+<div class="level" role="group" aria-label="考试级别"><button data-level="cet4" aria-pressed="true">四级</button><button data-level="cet6" aria-pressed="false">六级</button></div>
+<div class="types" role="group" aria-label="题型"><button aria-pressed="true">听力</button><button aria-pressed="false">段落匹配</button><button aria-pressed="false">仔细阅读</button><button aria-pressed="false">选词填空</button></div>
+<a class="jump-end" href="#how">看做法对比和例题 ↓</a>　<a class="jump-end" href="#compare">四种题型汇总 ↓</a>
+</div>
+<div class="sheet">
+<div class="sheetTop"><b id="subject"></b><span>折算成每 100 题</span></div>
+<div class="answer" aria-live="polite"><h2 id="rule"></h2>
+<div class="result"><span>对</span><strong id="correct"></strong><span>题</span><i></i><span>错</span><b id="wrong"></b><span>题</span></div></div>
+<div id="matrix" aria-hidden="true"></div><div class="dotKey">一个点代表一道题　<span>●</span> 答对　<i>●</i> 答错</div>
+<div class="benchmark"><div>随便选约对 <b id="chance"></b> 题</div><strong id="difference"></strong></div>
+<div id="sample"></div>
+</div>
+</div></section>
+<div class="take"><div class="wrap"><b>考场建议</b><span id="advice"></span></div></div>
+<section class="wrap block" id="how">
+<div id="lessonFilters" role="group" aria-label="按级别和题型查看具体做法"></div>
+<div class="eyeline" id="lessonLabel" aria-live="polite"></div>
+<h2 id="howTitle"></h2>
+<section class="scorecard" aria-label="做法对比">
+<div class="sheetTop"><b id="sheetLabel"></b><span id="sheetSample"></span></div>
+<table><thead><tr><th>怎么选</th><th>平均答对</th><th>答对比例</th></tr></thead><tbody id="choices"></tbody></table>
+<p id="sheetVerdict"></p></section>
+<div id="lesson"></div>
+<div class="nextTopic"><b>接着看</b><div id="nextButtons"></div></div>
+</section>
+<section id="compare" class="wrap block">
+<div class="eyeline">四级和六级对比</div>
+<div class="heading"><h2>同样做 100 题，能答对几题？</h2><a href="overview.csv" download>下载八组数据表 ↓</a></div>
+<p>拿四级听力举例。表里的 34（25）表示，每次都选最短的答案，平均能对 34 题。随便选，平均能对 25 题。</p>
+<div class="tablebox"><table><thead><tr><th>题型和做法</th><th>四级<span>用技巧（随便选）</span></th><th>六级<span>用技巧（随便选）</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="fine">蓝条是用技巧答对的题数，黑线是随便选的结果。数字都取了整。这是程序做历年题的结果，不能直接算出你能考多少分。</p>
+</section>
+<section class="wrap block"><div class="eyeline">再看两个例子</div>
+<h2>这两种情况，别只靠技巧</h2>
+<div class="pair">
+<article><div class="number">11 <small>/ 50 题</small></div><h3>听到答案了，别因为它长就改选</h3><p>我们又拿了两套官方样卷，按卷面上看起来最短的选项作答。50 道听力题，只答对 11 道。</p><a href="length.html">逐年看听力和阅读结果 →</a></article>
+<article><div class="number">只差一个词</div><h3>选项抄了原文，也可能是错的</h3><p>图书馆延长了开放时间。两个选项都提到了这件事，但只有一个说对了是哪几天。你能选对吗？</p><a href="#try">试做这道题 →</a>　<a href="#experiment">看阅读结果 →</a></article>
+</div>
+<details class="inlineLab" id="try">
+<summary>图书馆哪几天开得更久？ <small>自编练习题</small></summary>
+<div class="quiz">
+<div lang="en"><blockquote>The library extended its <mark>weekend</mark> hours in May. <mark>Weekday</mark> hours remained unchanged.</blockquote><b>What changed in May?</b></div>
+<div><button data-answer="0" lang="en">A　The library extended its weekday hours.<br><span lang="zh-CN">图书馆延长了工作日的开放时间。</span></button>
+<button data-answer="1" lang="en">B　The library stayed open longer on weekends.<br><span lang="zh-CN">图书馆周末开得更久了。</span></button>
+<p id="verdict" role="status">点 A 或 B 看答案。</p>
+<a href="#experiment">看阅读结果 ↓</a></div>
+</div></details>
+<details class="inlineLab" id="experiment">
+<summary>阅读只找相同的词，能答对几题？</summary>
+<div class="labSettings"><div role="group" aria-label="实验级别"><button data-exam="cet4">四级</button><button data-exam="cet6">六级</button></div></div>
+<p id="plainSummary" aria-live="polite"></p>
+<div class="readingPair">
+<div><b>段落匹配</b><strong id="matchCount"></strong><p>数一数每段跟题目有几种相同的单词，选种类最多的一段。</p></div>
+<div><b>仔细阅读</b><strong id="readCount"></strong><p>先根据问题找到一段原文，再选跟这段话用词最像的答案。</p></div>
+</div>
+<p id="labResult">比如，原文说“周末延长开放时间”，选项却说“工作日延长开放时间”。大部分词都一样，但时间错了。<b>先用原词找到位置，再读一遍原句，核对谁、什么时候、做了什么。</b></p>
+<details class="moreData"><summary>把错误选项换掉，会更容易答对吗？</summary>
+<p id="swapText"></p>
+<p>换来的选项可能跟问题没什么关系，所以更容易排除。考试时遇到的是原来的选项，不能把多答对的题数当成自己能多拿的分。</p></details>
+<details class="moreData"><summary>想看具体数字？展开查看五种做法</summary>
+<div class="labSettings"><div role="group" aria-label="比较方法"><button data-algo="scores">比较单词</button><button data-algo="chars">比较连续四个字符</button></div></div>
+<p id="labMethod"></p><div id="labChart"></div>
+<p class="fine">图里用相同的词或四字符片段占双方所有不同词或片段的比例打分。上面的段落匹配只数共有几种词，所以结果有差别。第二行和第五行改过题目。</p>
+<a href="method.html#reading">了解阅读实验 ↗</a>　<a href="contrast_results.json" download>下载详细数据 ↓</a>
+</details>
+</details>
+</section>
+<section class="wrap block" id="about"><div class="eyeline">关于这份研究</div><h2>这些数字从哪来？</h2>
+<details open><summary>研究里一共用了多少道题？</summary><p>研究共收录 5,488 道历史题，覆盖 24 个考次。听力 2,150 道，仔细阅读 1,278 道，段落匹配和选词填空各 1,030 道。另有 110 道官方样题单独分析。不同实验只用其中一部分，首页的百题图会显示实际题数和时间。</p></details>
+<details><summary>选最短、找原词，具体怎么算？</summary><p>听力把所有选项换成同一字体，比谁占的宽度最小。段落匹配数陈述句和各段共有多少种单词。仔细阅读先去掉题号提示，再用问题找一段相关原文，比较各选项和这段话的用词重合比例。选词填空根据空格左右的词推测词性，整篇分配时每个词最多用一次。</p></details>
+<details><summary>为什么随机选有时是 25 题，有时只有 7 题？</summary><p>听力和仔细阅读有四个选项，每题随机选对的机会是四分之一。选词填空有 15 个词，随机分配时每空选对的机会是十五分之一。段落匹配则取决于每篇文章有几段。这些数字是按选项数量算出来的。</p></details>
+<details><summary>答案可靠吗？</summary><p>历史题来自 <a href="https://github.com/o-Sakurajimamai-o/cet-practice/releases/tag/v1.5.0">o-Sakurajimamai-o 的 CET-Practice</a> 和 <a href="https://github.com/0609x/CET46-Resources">0609x 的 CET46-Resources</a>。我们用其他资料逐题核对了 1,417 道相同的四选一题，其中 4 道给出的答案不一样。不同网站可能用了同一份资料。另核对了 90 道段落匹配和 140 道选词填空，答案一致。材料有文字差异的 70 道未计入。<a href="method.html#sources">查看数据来源</a></p></details>
+<div class="downloads"><a href="method.html" class="outline">研究方法 ↗</a><a href="overview.csv" download>下载数据 CSV ↓</a><a href="https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf">官方大纲与样卷 ↗</a></div></section>
+<section id="last" aria-labelledby="last-title">
+<div class="wrap closing">
+<div><div class="eyeline">写给准备考试的你</div>
+<h2 id="last-title">最后我们想说</h2>
+<p class="closing-lead">有线索，先用线索。<br>能排除，先排除。<br><strong>实在没头绪，再蒙。</strong></p></div>
+<div class="letter">
+<p>考试时，总会有几道题拿不准。比如刚才那句听漏了，或者两个选项看起来都对。遇到这种情况，可以这样做。</p>
+<dl>
+<dt>听力</dt><dd>哪怕只听清了时间、地点或一个数字，也先看看能不能排除一项。完全没听清时，才把选项长短当个参考。别因为上一题选了 B，这一题就不敢再选 B。</dd>
+<dt>段落匹配</dt><dd>先找人名、年份，或者文章里很少出现的词。找到那一段后，再读前后两句，确认说的是同一件事。</dd>
+<dt>仔细阅读</dt><dd>两个选项都像原文时，找出它们不一样的地方。比如一个说“有些人”，一个说“所有人”，就回原文看作者到底说了多少人。</dd>
+<dt>选词填空</dt><dd>先看这个空缺的是名词、动词，还是别的词。剩下的词挨个放回句子里读一遍。拿不准的先留着，等其他空填好，再看剩下哪些词。</dd>
+</dl>
+<p>如果你在想“那我干脆听力全选最短的呢？”我们也试过。按历年题算，每 100 题，四级大约错 66 题，六级大约错 64 题。你恰好没听懂的那几题，结果还可能不一样。</p>
+<p class="signoff">所以，别为了一个蒙题口诀，改掉自己有把握的答案。<br>祝你上考场时，会做的都能稳稳拿下。</p>
+</div></div></section>
+</main><footer><div class="wrap nav">CET-Fallacy　·　非官方研究　·　预印本未经同行评议<a href="#">回顶部 ↑</a></div></footer>
+</body></html>

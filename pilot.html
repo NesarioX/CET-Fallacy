@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用历年四级听力真题检验选项长度与正确率的关系。">
+  <title>CET-Fallacy · 四级听力选项长度实验</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+<link rel="stylesheet" href="motion.css">
+<script defer src="motion.js"></script><link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="wordmark" href="index.html" title="返回首页"><span aria-hidden="true">✓</span> CET-Fallacy</a>
+      <nav aria-label="页面导航">
+        <a href="#analysis">数据</a><a href="#playground">试算</a><a href="#benchmark">评测</a><a href="#method">方法</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">先导实验 · 四级听力 / 2024–2025</p>
+        <h1 id="title">四级听力，<br>最短项更常对吗？</h1>
+        <p class="intro">我们用 2024 年的四级听力题训练模型，再用 2025 年的题检验。模型只看选项长度，不听录音。</p>
+        <a class="action" href="#benchmark">查看留出评测 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note">
+        <p class="label">全样本 · 选视觉最短项</p>
+        <strong id="hero-rate">—</strong>
+        <div class="hero-track" aria-hidden="true"><span id="hero-fill"></span><i></i></div>
+        <p class="label">虚线标记 25% 随机基线</p>
+      </div>
+    </section>
+
+    <div class="metrics" aria-label="样本概览">
+      <div><span>随机基线</span><strong>25%</strong></div>
+      <div><span>纳入题量</span><strong id="total">—</strong></div>
+      <div><span>留出题量</span><strong id="held-out">—</strong></div>
+      <div><span>宽度模型留出命中率</span><strong id="model-hit">—</strong></div>
+    </div>
+
+    <section class="panel" id="analysis" aria-labelledby="analysis-title">
+      <div class="section-head">
+        <div><h2 id="analysis-title">长度排名</h2><p>始终选指定长度名次时的平均命中率。</p></div>
+        <div class="filters">
+          <label>长度指标 <select id="feature"><option value="width">视觉宽度</option><option value="characters">字符数</option><option value="words">词数</option></select></label>
+          <label>考试场次 <select id="session"><option value="all">全部</option></select></label>
+        </div>
+      </div>
+      <div id="ranks" aria-live="polite" class="ranks"></div>
+      <p class="axis-caption">虚线为 25% 随机基线。并列选项等概率计分。</p>
+    </section>
+
+    <section class="panel" id="playground" aria-labelledby="playground-title">
+      <div class="section-head"><div><h2 id="playground-title">输入四个选项试一试</h2><p>模型只按宽度估算概率，不判断句意。</p></div><button id="example" type="button" class="secondary">填入示例</button></div>
+      <div class="playground">
+        <form id="options">
+          <label><span>A</span><input type="text" name="A" maxlength="350" required placeholder="输入英文选项"></label>
+          <label><span>B</span><input type="text" name="B" maxlength="350" required placeholder="输入英文选项"></label>
+          <label><span>C</span><input type="text" name="C" maxlength="350" required placeholder="输入英文选项"></label>
+          <label><span>D</span><input type="text" name="D" maxlength="350" required placeholder="输入英文选项"></label>
+          <button class="action" type="submit">计算概率</button>
+        </form>
+        <div class="results"><h3>模型估计</h3><div id="prediction" aria-live="polite"><p>输入四个选项后计算。</p></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="benchmark" aria-labelledby="benchmark-title">
+      <h2 id="benchmark-title">按考次评测</h2>
+      <p id="split">2024 年考次训练，2025 年考次留出评测。</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">模型</th><th scope="col">命中率 ↑</th><th scope="col">对数损失 ↓</th><th scope="col">Brier 分数 ↓</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table></div>
+    </section>
+
+    <section class="panel method" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">数据与方法</h2>
+      <p>每题四选一。用固定 Helvetica 字宽估计选项的视觉长度，同时比较去空白字符数与空白分词的词数。同题每个选项的长度都换算为相对均值的偏差，再用单系数条件逻辑回归拟合。</p>
+      <p id="uncertainty"></p>
+      <p>试卷和解析来自公开整理的历史真题。试卷套次按文件匹配，按四个选项的文本集合去重。聚合结果仅覆盖本次纳入的四级听力考次。</p>
+      <p><a id="source" href="https://github.com/0609x/CET46-Resources">查看数据来源 ↗</a></p>
+    </section>
+    <noscript><p>打开 JavaScript 后可查看图表和试算结果。</p></noscript>
+  </main>
+  <footer class="wrap footer"><a href="index.html">返回首页</a></footer>
+</body>
+</html>
